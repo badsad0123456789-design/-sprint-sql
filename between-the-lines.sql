@@ -1,4 +1,4 @@
-- Part A
+-- Part A
 SELECT first_name, last_name
 FROM students
 WHERE test_score BETWEEN 80 AND 90
