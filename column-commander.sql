@@ -1,7 +1,7 @@
 
 -- 1. Выбрать только first_name и last_name для сотрудников в department_id 1.
 --    Отсортировать по имени (first_name) в порядке возрастания.
-.headers ON 
+
 SELECT first_name, last_name
 FROM employees
 WHERE department_id = 1
