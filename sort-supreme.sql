@@ -1,3 +1,4 @@
+
 SELECT first_name, last_name, salary, department_id
 FROM employees
 ORDER BY department_id ASC, salary DESC, last_name ASC;
