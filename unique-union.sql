@@ -1,4 +1,3 @@
-.headers ON 
 
 SELECT DISTINCT 
     department_id AS "Dep ID",
