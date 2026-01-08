@@ -4,7 +4,7 @@ FROM employees;
 
 SELECT 
     department_id,
-    SUM(salary) AS depatment_salary_expenditure
+    SUM(salary) AS department_salary_expenditure
 FROM employees
 GROUP BY department_id
 ORDER BY department_id;
