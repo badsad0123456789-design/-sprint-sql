@@ -1,0 +1,11 @@
+SELECT DISTINCT 
+FROM employees
+ORDER BY positions DESC
+
+SELECT DISTINCT 
+FROM depatments 
+ORDER BY positions DESC 
+
+SELECT DISTINCT 
+FROM products
+ORDER BY positions DESC 
