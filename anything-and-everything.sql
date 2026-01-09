@@ -1,4 +1,4 @@
-.headers ON 
+
 SELECT 
     product_id,
     name,
