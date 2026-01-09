@@ -1,10 +1,14 @@
 SELECT 
-    first_name,
-    last_name,
-    (
-        SELECT ROUND(AVG(salary),0)
-        FROM employees e2
-        WHERE e2.department_id = e1.department_id
-     ) AS department_avg_salary
-FROM employees e1 
-ORDER BY department_avg_salary DESC 
+    rating,
+    total_quantity,
+    average_price
+FROM (
+    SELECT 
+        rating,
+        SUM(quantity) AS total_quantity,
+        ROUND(AVG(price), 2) AS average_price
+    FROM products
+    GROUP BY rating
+) AS rating_stats
+WHERE total_quantity > 500
+ORDER BY rating DESC;
