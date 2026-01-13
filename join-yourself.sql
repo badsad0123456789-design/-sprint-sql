@@ -3,8 +3,8 @@ SELECT
     mgr.LastName AS ManagerLastName,
     mgr.Title AS ManagerTitle,
     COUNT(emp.EmployeeId) AS SubordinateCount
-FROM employees mgr  -- менеджеры
-INNER JOIN employees emp ON mgr.EmployeeId = emp.ReportsTo  -- подчиненные
-WHERE mgr.ReportsTo IS NULL  -- менеджеры, которые никому не подчиняются (верхний уровень)
+FROM employees mgr
+INNER JOIN employees emp ON mgr.EmployeeId = emp.ReportsTo
 GROUP BY mgr.EmployeeId, mgr.FirstName, mgr.LastName, mgr.Title
+HAVING COUNT(emp.EmployeeId) > 0
 ORDER BY ManagerLastName ASC, ManagerFirstName ASC;
