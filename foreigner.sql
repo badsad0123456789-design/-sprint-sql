@@ -12,7 +12,7 @@ SELECT
     i.InvoiceId,
     i.InvoiceDate,
     c.FirstName || " " || c.LastName AS CustomerName
-FROM Invoices i
+FROM invoices i
 INNER JOIN 
     Customers c ON  i.CustomerId = c.CustomerId
 ORDER BY CustomerName DESC;
