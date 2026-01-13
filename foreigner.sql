@@ -26,7 +26,7 @@ FROM tracks t
 INNER JOIN 
     albums l ON a.ArtistId = l.ArtistId
 INNER JOIN 
-    tracks t ON t.AlbumId = l.AlbumId
+    artists a ON l.AlbumId = a.AlbumId
 ORDER BY TrackName DESC;
 
 SELECT 
