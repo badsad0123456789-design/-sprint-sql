@@ -23,10 +23,8 @@ SELECT
     l.Title AS AlbumTitle,
     a.Name AS ArtistName
 FROM tracks t
-INNER JOIN 
-    albums l ON a.ArtistId = l.ArtistId
-INNER JOIN 
-    artists a ON l.AlbumId = a.AlbumId
+INNER JOIN albums l ON t.AlbumId = l.AlbumId
+INNER JOIN artists a ON l.ArtistId = a.ArtistId
 ORDER BY TrackName DESC;
 
 SELECT 
