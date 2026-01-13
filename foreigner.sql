@@ -22,7 +22,7 @@ SELECT
     t.Name AS TrackName,
     l.Title AS AlbumTitle,
     a.Name AS ArtistName
-FROM artists a
+FROM tracks t
 INNER JOIN 
     albums l ON a.ArtistId = l.ArtistId
 INNER JOIN 
@@ -37,8 +37,6 @@ SELECT
 FROM invoice_items k
 INNER JOIN 
     tracks t ON  k.TrackId = t.TrackId
-INNER JOIN
-    invoices i ON k.InvoiceId = i.InvoiceId
 INNER JOIN
     albums l ON t.AlbumId = l.AlbumId
 INNER JOIN 
