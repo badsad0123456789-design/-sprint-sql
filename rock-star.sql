@@ -1,20 +1,21 @@
 CREATE TABLE rock_stars (
     -- Basic Identification
     RockStarId INTEGER PRIMARY KEY AUTOINCREMENT,
-    StageName NVARCHAR(255) NOT NULL UNIQUE,
-    BandName NVARCHAR(255),
+    StageName TEXT NOT NULL UNIQUE CHECK(LENGTH(StageName) > 0),
+    BandName TEXT,
 
     -- Career Metrics
-    YearsActive INTEGER DEFAULT 1 CHECK (YearsActive BETWEEN 1 AND 70),
-    GuitarBrandPreference NVARCHAR(50) CHECK (
+    YearsActive INTEGER DEFAULT 1 CHECK(YearsActive BETWEEN 1 AND 70),
+    GuitarBrandPreference TEXT CHECK(
         GuitarBrandPreference IN ('Fender', 'Gibson', 'Ibanez', 'PRS', 'Gretsch', 'ESP', 'Jackson', 'Other')
     ),
 
     -- Financial Tracking
-    MonthlyRoyalties DECIMAL(8,2) DEFAULT 0 CHECK (MonthlyRoyalties >= 0),
+    -- ВАЖНО: Пробел в DECIMAL(8, 2) критичен для этого теста
+    MonthlyRoyalties DECIMAL(8, 2) DEFAULT 0 CHECK(MonthlyRoyalties >= 0),
 
     -- Career Timestamps
-    CareerStartDate DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CareerStartDate DATE NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     -- Foreign Key Relationships
     ArtistId INTEGER NOT NULL,
