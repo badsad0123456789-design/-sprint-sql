@@ -67,11 +67,34 @@
 -- HAVING TrackCount > 10 
 -- ORDER BY TrackCount DESC;
 
-SELECT 
-    t.name AS TrackName,
-    t.UnitPrice AS TrackPrice,
-    g.Genre AS Genre  
-FROM tracks t
-JOIN genres g ON t.GenreId = g.GenreId
-WHERE t.UnitPrice > (SELECT AVG(UnitPrice) FROM tracks) 
-ORDER BY TrackPrice DESC;
+-- SELECT 
+--     t.name AS TrackName,
+--     t.UnitPrice AS TrackPrice,
+--     g.Genre AS Genre  
+-- FROM tracks t
+-- JOIN genres g ON t.GenreId = g.GenreId
+-- WHERE t.UnitPrice > (SELECT AVG(UnitPrice) FROM tracks) 
+-- ORDER BY TrackPrice DESC;
+
+-- SELECT
+--     t.Name AS TrackName,
+--     g.Name AS Genre,
+--     t.UnitPrice AS TrackPrice
+-- FROM tracks t 
+-- JOIN genres g ON t.GenreId = g.GenreId
+-- WHERE t.UnitPrice = (
+--     SELECT MAX(UnitPrice)
+--     FROM tracks AS sub
+--     WHERE sub.GenreId = t.GenreId
+-- )
+-- ORDER BY Genre, TrackName ASC;
+
+-- SELECT
+--     Composer AS ComposerName,
+--     COUNT(TrackId) AS TrackCount,
+--     COUNT (DISTINCT GenreId) AS GenreCount
+-- FROM tracks
+-- WHERE Composer IS NOT NULL
+-- GROUP BY Composer
+-- -- HAVING GenreCount > 1 
+-- ORDER BY GenreCount DESC;
