@@ -182,3 +182,77 @@ WHERE t.UnitPrice = (
     WHERE al3.ArtistId = ar.ArtistId
 )
 ORDER BY TotalRevenue DESC;
+
+WITH customer_total AS (
+    -- Общие траты каждого клиента (только клиенты с общей суммой > $40)
+    SELECT 
+        i.CustomerId,
+        SUM(ii.UnitPrice * ii.Quantity) AS customer_total_spent
+    FROM invoices i
+    JOIN invoice_items ii ON i.InvoiceId = ii.InvoiceId
+    GROUP BY i.CustomerId
+    HAVING SUM(ii.UnitPrice * ii.Quantity) > 40
+),
+artist_purchases AS (
+    -- Детали покупок по клиентам и исполнителям
+    SELECT 
+        c.CustomerId,
+        c.FirstName || ' ' || c.LastName AS Customer,
+        ar.ArtistId,
+        ar.Name AS ArtistName,
+        COUNT(ii.TrackId) AS TrackCount,
+        SUM(ii.UnitPrice * ii.Quantity) AS total_spent_raw,
+        COUNT(DISTINCT a.AlbumId) AS AlbumCount
+    FROM customers c
+    JOIN invoices i ON c.CustomerId = i.CustomerId
+    JOIN invoice_items ii ON i.InvoiceId = ii.InvoiceId
+    JOIN tracks t ON ii.TrackId = t.TrackId
+    JOIN albums a ON t.AlbumId = a.AlbumId
+    JOIN artists ar ON a.ArtistId = ar.ArtistId
+    WHERE c.CustomerId IN (SELECT CustomerId FROM customer_total)
+    GROUP BY c.CustomerId, c.FirstName, c.LastName, ar.ArtistId, ar.Name
+)
+-- Финальный запрос с расчетом процента и фильтрацией > 5%
+SELECT 
+    ap.Customer,
+    ap.ArtistName,
+    ap.TrackCount,
+    ROUND(ap.total_spent_raw, 2) AS TotalSpent,
+    ROUND((ap.total_spent_raw * 100.0 / ct.customer_total_spent), 1) AS Percentage,
+    ap.AlbumCount
+FROM artist_purchases ap
+JOIN customer_total ct ON ap.CustomerId = ct.CustomerId
+WHERE (ap.total_spent_raw * 100.0 / ct.customer_total_spent) > 5
+ORDER BY ap.Customer ASC, TotalSpent DESC;
+
+-- Находим треки, соответствующие всем критериям
+SELECT 
+    t.Name AS "Track name",  -- Имя трека как есть
+    t.Milliseconds / 1000 AS Seconds,  -- Длина в секундах (миллисекунды / 1000)
+    t.UnitPrice,  -- Цена трека
+    g.Name AS "Genre name",  -- Название жанра
+    COUNT(ii.TrackId) AS PurchaseCount  -- Количество покупок этого трека
+FROM tracks t
+JOIN genres g ON t.GenreId = g.GenreId  -- Присоединяем таблицу жанров
+JOIN invoice_items ii ON t.TrackId = ii.TrackId  -- Присоединяем таблицу покупок
+WHERE 1=1  -- Условие для удобного добавления фильтров
+    -- 1. Длиннее 5 минут (300,000 миллисекунд)
+    AND t.Milliseconds > 300000
+    
+    -- 2. Цена выше средней для её жанра
+    AND t.UnitPrice > (
+        -- Подзапрос: средняя цена треков в том же жанре
+        SELECT AVG(UnitPrice)
+        FROM tracks t2
+        WHERE t2.GenreId = t.GenreId  -- Сравниваем с тем же жанром
+    )
+    
+    -- 4. Не в жанре 'Heavy Metal'
+    AND g.Name != 'Heavy Metal'
+    
+    -- 3. Фильтр по количеству покупок (в HAVING, т.к. нужна агрегация)
+    GROUP BY t.TrackId, t.Name, t.Milliseconds, t.UnitPrice, g.Name
+    HAVING COUNT(ii.TrackId) >= 2  -- Куплен как минимум 2 раза
+ORDER BY 
+    PurchaseCount DESC,  -- Сначала по количеству покупок (убывание)
+    t.UnitPrice DESC;    -- Затем по цене (убывание)
