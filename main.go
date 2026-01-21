@@ -3,52 +3,22 @@ package main
 import "fmt"
 
 func main() {
-	dollar := 30
-
-	getDollarValue := func() int {
-		return dollar
+	for i := 0; i < 10; i++ {
+		// fmt.Println(i)
+	}
+	sum := 1
+	for sum < 20 {
+		sum += sum
+		// fmt.Println(sum)
 	}
 
-	fmt.Println(getDollarValue())
-
-	dollar = 70
-
-	fmt.Println(getDollarValue())
-	// 	first, second := 1, 2
-
-	// 	var multiplier func(x, y int) int
-
-	// 	multiplier = func(x, y int) int { return x * y }
-	// 	fmt.Println(multiplier(first, second))
-
-	// 	divider := func(x, y int) int { return x / y }
-	// 	fmt.Println(divider(second, first))
-
-	// 	// sumFunc := func(x, y int) int {
-	// 	// 	return x + y
-	// 	// }
-
-	// 	// substractFunc := func(x, y int) int {
-	// 	// 	return x - y
-	// 	// }
-
-	// 	// fmt.Println(calculate(first, second, sumFunc))
-	// 	// fmt.Println(calculate(second, first, substractFunc))
-
-	// 	divideBy2 := createDivider(2)
-	// 	divideBy10 := createDivider(10)
-
-	// 	fmt.Println(divideBy2(100))
-	// 	fmt.Println(divideBy10(100))
-	// }
-
-	// func calculate(x, y int, action func(x, y int) int) int {
-	// 	return action(x, y)
-	// }
-
-	// func createDivider(divider int /* 2 */) func(x int) int {
-	// 	divderFunc := func(x int) int {
-	// 		return x / divider /* 2 */
-	// 	}
-	// 	return divderFunc
+	for sum <= 100 {
+		sum += 1
+		// fmt.Println(sum)
+	}
+	for i := 0; i <= 20; i++ {
+		if %2 == 1 {
+			continue
+		}
+	}
 }
